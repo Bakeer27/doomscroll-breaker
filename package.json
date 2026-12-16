@@ -1,0 +1,24 @@
+{
+  "name": "doomscroll-breaker",
+  "private": true,
+  "workspaces": [
+    "extension",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @doomscroll-breaker/extension && npm run build --workspace @doomscroll-breaker/backend",
+    "lint": "npm run lint --workspace @doomscroll-breaker/extension && npm run lint --workspace @doomscroll-breaker/backend",
+    "test": "npm run test --workspace @doomscroll-breaker/extension && npm run test --workspace @doomscroll-breaker/backend",
+    "test:e2e": "npm run test:e2e --workspace @doomscroll-breaker/backend",
+    "typecheck": "npm run typecheck --workspace @doomscroll-breaker/extension",
+    "format": "npm run format --workspace @doomscroll-breaker/extension && npm run format --workspace @doomscroll-breaker/backend",
+    "format:check": "npm run format:check --workspace @doomscroll-breaker/extension && npm run format:check --workspace @doomscroll-breaker/backend",
+    "package:extension": "node scripts/package-extension.cjs"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@prisma/client@6.19.3": true
+  }
+}

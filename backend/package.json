@@ -1,0 +1,42 @@
+{
+  "name": "@doomscroll-breaker/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start:dev": "nest start --watch",
+    "build": "tsc --noEmit -p tsconfig.json && nest build",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\" \"prisma/**/*.ts\" prisma.config.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"prisma/**/*.ts\" \"scripts/**/*.cjs\" prisma.config.ts eslint.config.mjs package.json tsconfig.json tsconfig.build.json nest-cli.json vitest.config.ts vitest.e2e.config.ts",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"prisma/**/*.ts\" \"scripts/**/*.cjs\" prisma.config.ts eslint.config.mjs package.json tsconfig.json tsconfig.build.json nest-cli.json vitest.config.ts vitest.e2e.config.ts",
+    "test": "vitest run",
+    "test:e2e": "node scripts/run-e2e.cjs",
+    "prisma:migrate": "node scripts/prisma-local.cjs migrate dev",
+    "prisma:studio": "node scripts/prisma-local.cjs studio",
+    "prisma:seed": "node scripts/prisma-local.cjs db seed"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "@prisma/client": "^6.19.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "helmet": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/testing": "^11.1.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^26.0.0",
+    "@types/supertest": "^6.0.3",
+    "dotenv": "^17.4.1",
+    "prisma": "^6.19.0",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.5",
+    "vitest": "^5.1.2"
+  }
+}

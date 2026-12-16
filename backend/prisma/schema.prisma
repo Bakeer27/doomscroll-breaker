@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Device {
+  id         String       @id @default(uuid()) @db.Uuid
+  tokenHash  String       @unique @db.VarChar(64)
+  createdAt  DateTime     @default(now()) @db.Timestamptz(3)
+  lastSeenAt DateTime     @default(now()) @db.Timestamptz(3)
+  usageDaily UsageDaily[]
+  setting    Setting?
+}
+
+model UsageDaily {
+  id        Int      @id @default(autoincrement())
+  deviceId  String   @db.Uuid
+  date      String   @db.VarChar(10)
+  domain    String   @db.VarChar(253)
+  seconds   Int      @default(0)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, date, domain])
+  @@index([deviceId, date])
+}
+
+model Setting {
+  id            Int      @id @default(autoincrement())
+  deviceId      String   @unique @db.Uuid
+  schemaVersion Int
+  payload       Json     @db.JsonB
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+  device        Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}
